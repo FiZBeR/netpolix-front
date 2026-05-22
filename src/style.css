@@ -1,0 +1,394 @@
+/* ========================
+   VARIABLES & RESET
+======================== */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg:        #f5f5f4;
+  --surface:   #ffffff;
+  --border:    #e5e5e3;
+  --text:      #1a1a18;
+  --text-muted:#6b6b67;
+  --accent:    #2563eb;
+  --accent-h:  #1d4ed8;
+  --danger:    #dc2626;
+  --danger-h:  #b91c1c;
+  --radius:    10px;
+  --shadow:    0 4px 24px rgba(0,0,0,.08);
+  --modal-shadow: 0 8px 48px rgba(0,0,0,.14);
+  --font:      'DM Sans', sans-serif;
+  --mono:      'DM Mono', monospace;
+  --transition: .18s ease;
+}
+
+html, body {
+  height: 100%;
+  font-family: var(--font);
+  background: var(--bg);
+  color: var(--text);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* ========================
+   HEADER
+======================== */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 32px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+
+.header-left {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.header-title {
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -.3px;
+  color: var(--text);
+}
+
+.header-count {
+  font-size: 12px;
+  color: var(--text-muted);
+  font-family: var(--mono);
+}
+
+/* ========================
+   BOTÓN CREAR
+======================== */
+.btn-create {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 18px;
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  border-radius: var(--radius);
+  font-family: var(--font);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background var(--transition), transform var(--transition);
+}
+.btn-create:hover  { background: var(--accent-h); transform: translateY(-1px); }
+.btn-create:active { transform: translateY(0); }
+
+.btn-icon {
+  font-size: 18px;
+  line-height: 1;
+  font-weight: 300;
+}
+
+/* ========================
+   MAIN / TABLE WRAPPER
+======================== */
+.main {
+  padding: 28px 32px;
+}
+
+.table-wrapper {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+
+/* ========================
+   TABLE
+======================== */
+.table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.table thead {
+  background: #fafaf9;
+  border-bottom: 1px solid var(--border);
+}
+
+.table th {
+  padding: 12px 16px;
+  text-align: left;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.table th.th-actions { text-align: center; }
+
+.table td {
+  padding: 13px 16px;
+  border-bottom: 1px solid var(--border);
+  color: var(--text);
+  font-size: 13.5px;
+}
+
+.table tbody tr:last-child td { border-bottom: none; }
+
+.table tbody tr {
+  transition: background var(--transition);
+}
+.table tbody tr:hover { background: #fafaf9; }
+
+/* Cédula en mono */
+.table td:first-child {
+  font-family: var(--mono);
+  font-size: 12.5px;
+  color: var(--text-muted);
+}
+
+/* Badge rol */
+.badge {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 500;
+  text-transform: capitalize;
+}
+.badge-admin    { background: #dbeafe; color: #1e40af; }
+.badge-cliente  { background: #dcfce7; color: #166534; }
+.badge-vendedor { background: #fef9c3; color: #854d0e; }
+
+/* Acciones */
+.td-actions {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+}
+
+.btn-edit, .btn-del {
+  padding: 5px 14px;
+  border-radius: 7px;
+  font-family: var(--font);
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  border: 1px solid;
+  transition: background var(--transition), transform var(--transition);
+}
+.btn-edit {
+  background: #fff;
+  border-color: var(--border);
+  color: var(--text);
+}
+.btn-edit:hover { background: #f0f0ef; transform: translateY(-1px); }
+
+.btn-del {
+  background: #fff;
+  border-color: #fecaca;
+  color: var(--danger);
+}
+.btn-del:hover { background: #fef2f2; transform: translateY(-1px); }
+
+/* ========================
+   EMPTY STATE
+======================== */
+.empty-state {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 24px;
+  text-align: center;
+  color: var(--text-muted);
+}
+.empty-state p   { font-size: 15px; font-weight: 500; margin-bottom: 6px; color: var(--text); }
+.empty-state span{ font-size: 13px; }
+
+/* ========================
+   OVERLAY & MODAL
+======================== */
+.overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,.35);
+  backdrop-filter: blur(2px);
+  z-index: 100;
+  align-items: center;
+  justify-content: center;
+  animation: fadeIn .15s ease;
+}
+.overlay.active { display: flex; }
+
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+.modal {
+  background: var(--surface);
+  border-radius: 14px;
+  box-shadow: var(--modal-shadow);
+  width: 100%;
+  max-width: 440px;
+  margin: 16px;
+  animation: slideUp .18s ease;
+}
+.modal-sm { max-width: 380px; }
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 24px 16px;
+  border-bottom: 1px solid var(--border);
+}
+.modal-header h2 {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.modal-close {
+  width: 28px;
+  height: 28px;
+  border: none;
+  background: #f0f0ef;
+  border-radius: 6px;
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+  color: var(--text-muted);
+  transition: background var(--transition);
+}
+.modal-close:hover { background: #e5e5e3; color: var(--text); }
+
+.modal-body {
+  padding: 20px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  padding: 16px 24px 20px;
+  border-top: 1px solid var(--border);
+}
+
+/* ========================
+   FORM FIELDS
+======================== */
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.field label {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-muted);
+  letter-spacing: .03em;
+  text-transform: uppercase;
+}
+.field input,
+.field select {
+  padding: 9px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-family: var(--font);
+  font-size: 13.5px;
+  color: var(--text);
+  background: #fff;
+  outline: none;
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+.field input:focus,
+.field select:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(37,99,235,.12);
+}
+.field input.has-error,
+.field select.has-error {
+  border-color: var(--danger);
+  box-shadow: 0 0 0 3px rgba(220,38,38,.1);
+}
+.field-error {
+  font-size: 11.5px;
+  color: var(--danger);
+  min-height: 14px;
+}
+
+/* DELETE MSG */
+.delete-msg  { font-size: 14px; color: var(--text); }
+.delete-sub  { font-size: 12.5px; color: var(--text-muted); margin-top: 6px; }
+
+/* ========================
+   MODAL BUTTONS
+======================== */
+.btn-cancel {
+  padding: 8px 18px;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-family: var(--font);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: background var(--transition);
+}
+.btn-cancel:hover { background: #f0f0ef; }
+
+.btn-save {
+  padding: 8px 20px;
+  background: var(--accent);
+  border: none;
+  border-radius: 8px;
+  font-family: var(--font);
+  font-size: 13px;
+  font-weight: 500;
+  color: #fff;
+  cursor: pointer;
+  transition: background var(--transition);
+}
+.btn-save:hover { background: var(--accent-h); }
+
+.btn-delete {
+  padding: 8px 20px;
+  background: var(--danger);
+  border: none;
+  border-radius: 8px;
+  font-family: var(--font);
+  font-size: 13px;
+  font-weight: 500;
+  color: #fff;
+  cursor: pointer;
+  transition: background var(--transition);
+}
+.btn-delete:hover { background: var(--danger-h); }
+
+/* ========================
+   RESPONSIVE
+======================== */
+@media (max-width: 700px) {
+  .header  { padding: 14px 16px; }
+  .main    { padding: 16px; }
+  .table th, .table td { padding: 10px 10px; font-size: 12px; }
+  .table th:nth-child(3),
+  .table td:nth-child(3),
+  .table th:nth-child(5),
+  .table td:nth-child(5),
+  .table th:nth-child(6),
+  .table td:nth-child(6) { display: none; }
+}
