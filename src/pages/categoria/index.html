@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Categoria — CRUD</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="src/style.css" />
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="header-left">
+      <span class="header-title">Categoria</span>
+      <span class="header-count" id="clientCount">0 registros</span>
+    </div>
+    <button class="btn-create" id="btnCreate">
+      <span class="btn-icon">+</span> Crear
+    </button>
+  </header>
+
+  <!-- TABLA -->
+  <main class="main">
+    <div class="table-wrapper">
+      <table class="table" id="clientTable">
+        <thead>
+          <tr>
+            <th>Cédula</th>
+            <th>Nombre</th>
+            <th>Fecha Creación</th>
+            <th>Puntos</th>
+            <th>Saldo</th>
+            <th>ID Referidor</th>
+            <th>Rol</th>
+            <th class="th-actions">Acciones</th>
+          </tr>
+        </thead>
+        <tbody id="tableBody">
+          <!-- filas dinámicas -->
+        </tbody>
+      </table>
+      <div class="empty-state" id="emptyState">
+        <p>No hay clientes registrados.</p>
+        <span>Haz clic en <strong>Crear</strong> para agregar el primero.</span>
+      </div>
+    </div>
+  </main>
+
+  <!-- MODAL CREAR -->
+  <div class="overlay" id="overlayCreate">
+    <div class="modal" id="modalCreate">
+      <div class="modal-header">
+        <h2>Nuevo Cliente</h2>
+        <button class="modal-close" id="closeCreate">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="field">
+          <label for="inp-cedula">Cédula</label>
+          <input type="text" id="inp-cedula" placeholder="Ej. 1234567890" />
+          <span class="field-error" id="err-cedula"></span>
+        </div>
+        <div class="field">
+          <label for="inp-nombre">Nombre</label>
+          <input type="text" id="inp-nombre" placeholder="Nombre completo" />
+          <span class="field-error" id="err-nombre"></span>
+        </div>
+        <div class="field">
+          <label for="inp-password">Contraseña</label>
+          <input type="password" id="inp-password" placeholder="••••••••" />
+          <span class="field-error" id="err-password"></span>
+        </div>
+        <div class="field">
+          <label for="inp-rol">Rol</label>
+          <select id="inp-rol">
+            <option value="">— Seleccionar —</option>
+            <option value="ADMIN">Admin</option>
+            <option value="CLIENTE">Cliente</option>
+            <option value="GERENTE">Gerente</option>
+          </select>
+          <span class="field-error" id="err-rol"></span>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-cancel" id="cancelCreate">Cancelar</button>
+        <button class="btn-save" id="saveCreate">Guardar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL EDITAR -->
+  <div class="overlay" id="overlayEdit">
+    <div class="modal" id="modalEdit">
+      <div class="modal-header">
+        <h2>Editar Cliente</h2>
+        <button class="modal-close" id="closeEdit">&times;</button>
+      </div>
+      <div class="modal-body">
+        <input type="hidden" id="edit-cedula" />
+        <div class="field">
+          <label for="edit-nombre">Nombre</label>
+          <input type="text" id="edit-nombre" placeholder="Nombre completo" />
+          <span class="field-error" id="err-edit-nombre"></span>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-cancel" id="cancelEdit">Cancelar</button>
+        <button class="btn-save" id="saveEdit">Actualizar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL ELIMINAR -->
+  <div class="overlay" id="overlayDelete">
+    <div class="modal modal-sm" id="modalDelete">
+      <div class="modal-header">
+        <h2>Eliminar Cliente</h2>
+        <button class="modal-close" id="closeDelete">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p class="delete-msg">¿Estás seguro de que deseas eliminar al cliente <strong id="deleteName"></strong>?</p>
+        <p class="delete-sub">Esta acción no se puede deshacer.</p>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-cancel" id="cancelDelete">Cancelar</button>
+        <button class="btn-delete" id="confirmDelete">Eliminar</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="src/pages/clientes/main.js"></script>
+</body>
+</html>

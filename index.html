@@ -3,132 +3,220 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Clientes — CRUD</title>
+  <title>Netpolix</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="src/style.css" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:       #f5f5f4;
+      --surface:  #ffffff;
+      --border:   #e5e5e3;
+      --text:     #1a1a18;
+      --muted:    #6b6b67;
+      --accent:   #2563eb;
+      --accent-h: #1d4ed8;
+      --radius:   12px;
+      --font:     'DM Sans', sans-serif;
+      --mono:     'DM Mono', monospace;
+    }
+
+    body {
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ── Header ── */
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 18px 32px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .logo {
+      font-size: 17px;
+      font-weight: 600;
+      letter-spacing: -.3px;
+      color: var(--text);
+    }
+    .logo span {
+      color: var(--accent);
+    }
+    .version {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--muted);
+      background: #f0f0ef;
+      padding: 2px 8px;
+      border-radius: 20px;
+    }
+
+    /* ── Main ── */
+    main {
+      flex: 1;
+      padding: 48px 32px;
+      max-width: 860px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    .welcome {
+      margin-bottom: 36px;
+    }
+    .welcome h1 {
+      font-size: 26px;
+      font-weight: 600;
+      letter-spacing: -.4px;
+      margin-bottom: 6px;
+    }
+    .welcome p {
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    /* ── Grid de vistas ── */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 14px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px 20px;
+      text-decoration: none;
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: box-shadow .18s ease, transform .18s ease, border-color .18s ease;
+      cursor: pointer;
+    }
+    .card:hover {
+      box-shadow: 0 4px 20px rgba(0,0,0,.08);
+      transform: translateY(-2px);
+      border-color: #d0d0ce;
+    }
+    .card:active {
+      transform: translateY(0);
+    }
+
+    .card-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 9px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 19px;
+    }
+
+    .card-title {
+      font-size: 14px;
+      font-weight: 600;
+    }
+    .card-desc {
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+    .card-arrow {
+      margin-top: auto;
+      font-size: 12px;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      font-family: var(--mono);
+      opacity: 0;
+      transform: translateX(-4px);
+      transition: opacity .18s ease, transform .18s ease;
+    }
+    .card:hover .card-arrow {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    /* Colores por sección */
+    .icon-dashboard  { background: #dbeafe; }
+    .icon-clientes   { background: #dcfce7; }
+    .icon-productos  { background: #fef9c3; }
+    .icon-ventas     { background: #fce7f3; }
+    .icon-reportes   { background: #ede9fe; }
+
+    /* ── Footer ── */
+    footer {
+      padding: 20px 32px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+    }
+  </style>
 </head>
 <body>
 
-  <!-- HEADER -->
-  <header class="header">
-    <div class="header-left">
-      <span class="header-title">Clientes</span>
-      <span class="header-count" id="clientCount">0 registros</span>
-    </div>
-    <button class="btn-create" id="btnCreate">
-      <span class="btn-icon">+</span> Crear
-    </button>
+  <header>
+    <span class="logo">Net<span>polix</span></span>
+    <span class="version">v1.0</span>
   </header>
 
-  <!-- TABLA -->
-  <main class="main">
-    <div class="table-wrapper">
-      <table class="table" id="clientTable">
-        <thead>
-          <tr>
-            <th>Cédula</th>
-            <th>Nombre</th>
-            <th>Fecha Creación</th>
-            <th>Puntos</th>
-            <th>Saldo</th>
-            <th>ID Referidor</th>
-            <th>Rol</th>
-            <th class="th-actions">Acciones</th>
-          </tr>
-        </thead>
-        <tbody id="tableBody">
-          <!-- filas dinámicas -->
-        </tbody>
-      </table>
-      <div class="empty-state" id="emptyState">
-        <p>No hay clientes registrados.</p>
-        <span>Haz clic en <strong>Crear</strong> para agregar el primero.</span>
-      </div>
+  <main>
+    <div class="welcome">
+      <h1>Panel de administración</h1>
+      <p>Selecciona una sección para comenzar.</p>
+    </div>
+
+    <div class="grid">
+
+      <a href="/pages/dashboard/" class="card">
+        <div class="card-icon icon-dashboard">📊</div>
+        <div class="card-title">Dashboard</div>
+        <div class="card-desc">Resumen general, métricas y estadísticas del sistema.</div>
+        <div class="card-arrow">Ir a Dashboard →</div>
+      </a>
+
+      <a href="/pages/clientes/" class="card">
+        <div class="card-icon icon-clientes">👥</div>
+        <div class="card-title">Clientes</div>
+        <div class="card-desc">Gestiona el registro de clientes, roles y referidos.</div>
+        <div class="card-arrow">Ir a Clientes →</div>
+      </a>
+
+      <a href="/pages/productos/" class="card">
+        <div class="card-icon icon-productos">📦</div>
+        <div class="card-title">Productos</div>
+        <div class="card-desc">Administra el catálogo, precios e inventario.</div>
+        <div class="card-arrow">Ir a Productos →</div>
+      </a>
+
+      <a href="/pages/ventas/" class="card">
+        <div class="card-icon icon-ventas">🧾</div>
+        <div class="card-title">Ventas</div>
+        <div class="card-desc">Registra y consulta las transacciones realizadas.</div>
+        <div class="card-arrow">Ir a Ventas →</div>
+      </a>
+
+      <a href="/pages/reportes/" class="card">
+        <div class="card-icon icon-reportes">📈</div>
+        <div class="card-title">Reportes</div>
+        <div class="card-desc">Genera reportes por período, cliente o producto.</div>
+        <div class="card-arrow">Ir a Reportes →</div>
+      </a>
+
     </div>
   </main>
 
-  <!-- MODAL CREAR -->
-  <div class="overlay" id="overlayCreate">
-    <div class="modal" id="modalCreate">
-      <div class="modal-header">
-        <h2>Nuevo Cliente</h2>
-        <button class="modal-close" id="closeCreate">&times;</button>
-      </div>
-      <div class="modal-body">
-        <div class="field">
-          <label for="inp-cedula">Cédula</label>
-          <input type="text" id="inp-cedula" placeholder="Ej. 1234567890" />
-          <span class="field-error" id="err-cedula"></span>
-        </div>
-        <div class="field">
-          <label for="inp-nombre">Nombre</label>
-          <input type="text" id="inp-nombre" placeholder="Nombre completo" />
-          <span class="field-error" id="err-nombre"></span>
-        </div>
-        <div class="field">
-          <label for="inp-password">Contraseña</label>
-          <input type="password" id="inp-password" placeholder="••••••••" />
-          <span class="field-error" id="err-password"></span>
-        </div>
-        <div class="field">
-          <label for="inp-rol">Rol</label>
-          <select id="inp-rol">
-            <option value="">— Seleccionar —</option>
-            <option value="ADMIN">Admin</option>
-            <option value="CLIENTE">Cliente</option>
-            <option value="GERENTE">Gerente</option>
-          </select>
-          <span class="field-error" id="err-rol"></span>
-        </div>
-      </div>
-      <div class="modal-footer">
-        <button class="btn-cancel" id="cancelCreate">Cancelar</button>
-        <button class="btn-save" id="saveCreate">Guardar</button>
-      </div>
-    </div>
-  </div>
+  <footer>Netpolix &copy; 2025</footer>
 
-  <!-- MODAL EDITAR -->
-  <div class="overlay" id="overlayEdit">
-    <div class="modal" id="modalEdit">
-      <div class="modal-header">
-        <h2>Editar Cliente</h2>
-        <button class="modal-close" id="closeEdit">&times;</button>
-      </div>
-      <div class="modal-body">
-        <input type="hidden" id="edit-cedula" />
-        <div class="field">
-          <label for="edit-nombre">Nombre</label>
-          <input type="text" id="edit-nombre" placeholder="Nombre completo" />
-          <span class="field-error" id="err-edit-nombre"></span>
-        </div>
-      </div>
-      <div class="modal-footer">
-        <button class="btn-cancel" id="cancelEdit">Cancelar</button>
-        <button class="btn-save" id="saveEdit">Actualizar</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- MODAL ELIMINAR -->
-  <div class="overlay" id="overlayDelete">
-    <div class="modal modal-sm" id="modalDelete">
-      <div class="modal-header">
-        <h2>Eliminar Cliente</h2>
-        <button class="modal-close" id="closeDelete">&times;</button>
-      </div>
-      <div class="modal-body">
-        <p class="delete-msg">¿Estás seguro de que deseas eliminar al cliente <strong id="deleteName"></strong>?</p>
-        <p class="delete-sub">Esta acción no se puede deshacer.</p>
-      </div>
-      <div class="modal-footer">
-        <button class="btn-cancel" id="cancelDelete">Cancelar</button>
-        <button class="btn-delete" id="confirmDelete">Eliminar</button>
-      </div>
-    </div>
-  </div>
-
-  <script src="src/main.js"></script>
 </body>
 </html>

@@ -1,11 +1,8 @@
-/* =====================================================
-   CRUD CLIENTES  —  app.js
-   Conectado a API REST via fetch
-===================================================== */
 
-const API = 'http://localhost:3000/api'; // ← Cambia por tu base URL
 
-// ─── Utilidades UI ────────────────────────────────
+const API = 'http://localhost:3000/api'; 
+
+
 function badgeHTML(rol) {
   if (!rol) return '—';
   return `<span class="badge badge-${rol}">${rol}</span>`;
